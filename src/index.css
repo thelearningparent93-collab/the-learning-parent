@@ -1,0 +1,91 @@
+/* ── Theme tokens (RGB triplets for Tailwind opacity modifier support) ── */
+:root {
+  --brand-bg:           248 246 241;
+  --brand-ink:          26 25 22;
+  --brand-ink-muted:    107 101 96;
+  --brand-accent:       77 122 99;
+  --brand-accent-light: 227 237 231;
+  --brand-surface:      255 255 255;
+  --brand-border:       221 229 223;
+  /* Always-dark surface for the quote section */
+  --brand-invert-bg:    26 25 22;
+  --brand-invert-text:  248 246 241;
+}
+
+.dark {
+  --brand-bg:           28 26 23;
+  --brand-ink:          237 233 226;
+  --brand-ink-muted:    155 148 141;
+  --brand-accent:       106 171 134;
+  --brand-accent-light: 28 41 33;
+  --brand-surface:      36 33 25;
+  --brand-border:       48 45 41;
+  /* Slightly darker than page bg so quote section pops */
+  --brand-invert-bg:    15 14 12;
+  --brand-invert-text:  237 233 226;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: rgb(var(--brand-bg));
+    color: rgb(var(--brand-ink));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.03em;
+  }
+
+  ::selection {
+    background-color: rgb(var(--brand-accent) / 0.25);
+    color: rgb(var(--brand-ink));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--brand-accent));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  .text-display-xl {
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .text-display-lg {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .text-display-md {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+}
+
+@keyframes bounce-y {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 0.7;
+  }
+}
+
+.animate-bounce-y {
+  animation: bounce-y 2s ease-in-out infinite;
+}
